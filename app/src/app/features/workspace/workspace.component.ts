@@ -158,17 +158,20 @@ export class WorkspaceComponent {
     {
       id: 'slides',
       label: 'Presentation Slides (UC-03)',
-      description: 'Coming next in Sprint 5 (practice dwell target now).',
+      description: 'Advance, rewind, and overview presentation slides hands-free.',
+      route: '/slides',
     },
     {
       id: 'learn',
       label: 'Learning Platform (UC-04)',
-      description: 'Coming next in Sprint 5 (practice dwell target now).',
+      description: 'Read HCI micro-lessons and answer quiz checks with gaze dwell.',
+      route: '/learn',
     },
     {
       id: 'game',
       label: 'Simple Gaze Game (UC-05)',
-      description: 'Coming next in Sprint 5 (practice dwell target now).',
+      description: 'Practise gaze target accuracy across a 10-round challenge.',
+      route: '/game',
     },
   ];
 

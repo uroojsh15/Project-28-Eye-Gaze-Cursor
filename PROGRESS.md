@@ -40,12 +40,12 @@
 - [x] Sprint 2: 9-point Calibration (regularized polynomial solver + validation report) + Coordinate Mapping + Smoothing/One-Euro Filter + Custom Cursor
 - [x] Sprint 3: Dwell Selection (configurable 400–2000ms, radial SVG progress ring, gaze-away cancellation, cooldown) + Pause/Resume + Recovery + Privacy-Safe Local Settings + 6 Routed Screens
 - [x] Sprint 4: On-Screen Keyboard (`UC-02`) + Target Magnification (`FR-13`) + Web Reader & Gaze Scroll Zones (`UC-01`, `FR-14`) + Unit Tests
-- [ ] Sprint 5: Use-Case Modes (Web Browsing Workspace, Slide Controller, Learning Platform Mode, Simple Game Mode)
-- [ ] Sprint 6: Built-in Fitts-Style Evaluation Harness (CSV metric export) + Accessibility Polish (axe/Lighthouse/NVDA)
+- [x] Sprint 5: Use-Case Modes — Presentation Slide Controller (`UC-03`), Hands-Free Learning Platform & Quiz (`UC-04`), Simple Gaze Game (`UC-05`)
+- [x] Sprint 6: Built-in Fitts-Style Evaluation Harness (`FR-20`, CSV metric export) + Evaluation Protocol, SUS Sheet & Test Matrix (`10_Testing/`)
 
 ### Phase 6: Evaluation & Iteration
-- [ ] Functional test plan & automated unit/integration tests (`10_Testing/`)
-- [ ] **[User Action Required]** Run usability + Fitts-style tests with 10–15 representative users + SUS + fatigue + open-ended interview
+- [x] Functional test plan, SUS sheet, Fitts protocol & 25 automated unit tests (`10_Testing/`)
+- [ ] **[User Action Required]** Run axe/Lighthouse/NVDA audit + usability & Fitts-style tests with 10–15 representative users + SUS + fatigue + open-ended interview
 - [ ] Analyze real metrics, log severity-ranked issues (0–4), implement fixes, and retest (`11_Iteration/`)
 
 ### Phase 7: Final Deliverables

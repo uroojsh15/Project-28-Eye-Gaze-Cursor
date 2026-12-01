@@ -111,10 +111,9 @@ export class App {
     { id: 'setup', label: 'Setup', path: '/setup' },
     { id: 'calibration', label: 'Calibrate', path: '/calibration' },
     { id: 'workspace', label: 'Workspace', path: '/workspace' },
-    { id: 'browse', label: 'Browse', path: '/browse' },
     { id: 'keyboard', label: 'Keyboard', path: '/keyboard' },
-    { id: 'magnify', label: 'Magnify', path: '/magnify' },
     { id: 'settings', label: 'Settings', path: '/settings' },
+    { id: 'evaluate', label: 'Evaluate', path: '/evaluate' },
     { id: 'privacy', label: 'Privacy', path: '/privacy' },
   ];
 
