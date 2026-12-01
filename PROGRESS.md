@@ -19,10 +19,10 @@
 - [ ] **User Review Gate:** Confirm Phase 1 plan, Angular setup, and team/timeline before coding
 
 ### Phase 2: User Research & HCI Analysis
-- [x] Research plan, ethics & consent form, interview/survey protocol, raw notes template (`02_User_Research/`)
-- [ ] **[User Action Required]** Conduct 8–10 real user interviews/surveys (or documented secondary/expert research)
-- [ ] Themes, Empathy Maps, 2–3 Evidence-Based Personas, Problem Statement (`02_User_Research/`)
-- [ ] As-Is Journey Map & Hierarchical Task Analysis (HTA) (`04_Task_Analysis/`)
+- [x] Research plan, ethics & consent form, interview/survey protocol, raw notes template, 1-click Google Forms script (`02_User_Research/`)
+- [x] Benyon PACT Analysis, Baseline HTA & To-Be Journey/Task Model (`04_Task_Analysis/`)
+- [ ] **[User Action Required]** Conduct 8–10 real user interviews/surveys (or documented secondary/expert research) via Form 1
+- [ ] Themes, Empathy Maps, 2–3 Evidence-Based Personas, Problem Statement & As-Is Journey (`02_User_Research/`, `04_Task_Analysis/`)
 
 ### Phase 3: Interaction Design, Prototyping & Visual Design System
 - [x] User Flows, formal STNs & Error/Dialog Handling Specs (`05_Interaction_Design/01_User_Flows_STNs_and_Error_Dialogs.md`)
