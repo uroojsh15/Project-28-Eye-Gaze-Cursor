@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { CalibrationService } from '../../core/calibration/calibration.service';
 import { DwellService } from '../../core/dwell/dwell.service';
 import { GazeTargetDirective } from '../../core/dwell/gaze-target.directive';
@@ -10,6 +10,7 @@ interface QuickTile {
   id: string;
   label: string;
   description: string;
+  route?: string;
 }
 
 @Component({
@@ -23,11 +24,11 @@ interface QuickTile {
           <p class="text-sm font-semibold uppercase tracking-wide text-[#30277C]">
             Screen 6 &middot; Main Cursor &amp; Dwell Workspace
           </p>
-          <h1 class="mt-1 text-3xl font-bold text-[#1F2937]">Hands-Free Dwell Selection</h1>
+          <h1 class="mt-1 text-3xl font-bold text-[#1F2937]">Hands-Free Dwell Launcher</h1>
           <p class="mt-1 text-base text-[#4B5563]">
-            Hold your gaze on any tile for
-            <strong>{{ settingsService.settings().dwellDurationMs }} ms</strong> to select it.
-            Look away before the ring fills to cancel.
+            Hold your gaze on any large tile for
+            <strong>{{ settingsService.settings().dwellDurationMs }} ms</strong> to open a workspace
+            or trigger a selection. Look away before the ring fills to cancel.
           </p>
         </div>
 
@@ -59,12 +60,18 @@ interface QuickTile {
             appGazeTarget
             [gazeTargetId]="'tile-' + tile.id"
             (click)="selectTile(tile)"
-            class="flex min-h-[140px] flex-col items-start justify-between rounded-2xl border-2 border-slate-300 bg-white p-6 text-left shadow-sm transition hover:border-[#30277C]"
+            class="flex min-h-[148px] flex-col items-start justify-between rounded-2xl border-2 bg-white p-6 text-left shadow-sm transition hover:border-[#30277C]"
+            [class.border-[#30277C]]="!!tile.route"
+            [class.border-slate-300]="!tile.route"
           >
             <span class="text-xl font-bold text-[#1F2937]">{{ tile.label }}</span>
             <span class="mt-2 text-base text-[#4B5563]">{{ tile.description }}</span>
             <span class="mt-4 text-sm font-semibold text-[#30277C]">
-              Selections: {{ counts()[tile.id] ?? 0 }}
+              @if (tile.route) {
+                Open Hands-Free Mode &rarr;
+              } @else {
+                Dwell Selections: {{ counts()[tile.id] ?? 0 }}
+              }
             </span>
           </button>
         }
@@ -74,9 +81,9 @@ interface QuickTile {
       <div class="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="text-xl font-bold text-[#1F2937]">Selection Confirmation Log</h2>
+            <h2 class="text-xl font-bold text-[#1F2937]">Dwell Test Selection Log</h2>
             <p class="text-sm text-[#4B5563]">
-              Total hands-free selections this session: <strong>{{ selectionLog().length }}</strong>
+              Practice targets selected this session: <strong>{{ selectionLog().length }}</strong>
             </p>
           </div>
           <div class="flex gap-3">
@@ -105,8 +112,7 @@ interface QuickTile {
 
         @if (selectionLog().length === 0) {
           <p class="mt-4 text-base text-[#4B5563]">
-            No tiles selected yet. Look steadily at a tile above (or start Camera / Simulation Mode
-            first).
+            Dwell on any practice tile above—or open Browse, Keyboard, or Magnify directly.
           </p>
         } @else {
           <ul class="mt-4 flex flex-wrap gap-2" aria-live="polite">
@@ -124,6 +130,7 @@ interface QuickTile {
   `,
 })
 export class WorkspaceComponent {
+  private readonly router = inject(Router);
   readonly settingsService = inject(SettingsService);
   readonly calibration = inject(CalibrationService);
   readonly dwellService = inject(DwellService);
@@ -132,33 +139,36 @@ export class WorkspaceComponent {
   readonly tiles: QuickTile[] = [
     {
       id: 'read',
-      label: 'Read Article (UC-01)',
-      description: 'Test large-target selection for web browsing tasks.',
+      label: 'Web Reader & Scroll (UC-01)',
+      description: 'Browse articles, bookmark pages, and scroll hands-free.',
+      route: '/browse',
     },
     {
       id: 'type',
-      label: 'Compose Note (UC-02)',
-      description: 'On-screen keyboard module coming next in Sprint 4.',
-    },
-    {
-      id: 'slides',
-      label: 'Next Slide (UC-03)',
-      description: 'Presentation slide control preview target.',
-    },
-    {
-      id: 'learn',
-      label: 'Learning Quiz (UC-04)',
-      description: 'Hands-free course quiz answer target.',
-    },
-    {
-      id: 'game',
-      label: 'Gaze Mini-Game (UC-05)',
-      description: 'Target-hit practice tile.',
+      label: 'On-Screen Keyboard (UC-02)',
+      description: 'Type with large dwell keys, quick phrases, and speech output.',
+      route: '/keyboard',
     },
     {
       id: 'magnify',
-      label: 'Magnify Area',
-      description: 'Target magnification module coming next in Sprint 4.',
+      label: 'Target Magnification (FR-13)',
+      description: 'Expand dense compact toolbars into large comfortable targets.',
+      route: '/magnify',
+    },
+    {
+      id: 'slides',
+      label: 'Presentation Slides (UC-03)',
+      description: 'Coming next in Sprint 5 (practice dwell target now).',
+    },
+    {
+      id: 'learn',
+      label: 'Learning Platform (UC-04)',
+      description: 'Coming next in Sprint 5 (practice dwell target now).',
+    },
+    {
+      id: 'game',
+      label: 'Simple Gaze Game (UC-05)',
+      description: 'Coming next in Sprint 5 (practice dwell target now).',
     },
   ];
 
@@ -166,6 +176,11 @@ export class WorkspaceComponent {
   readonly selectionLog = signal<string[]>([]);
 
   selectTile(tile: QuickTile): void {
+    if (tile.route) {
+      void this.router.navigateByUrl(tile.route);
+      return;
+    }
+
     this.counts.update((curr) => ({
       ...curr,
       [tile.id]: (curr[tile.id] ?? 0) + 1,

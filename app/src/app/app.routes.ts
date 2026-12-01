@@ -1,37 +1,63 @@
 import { Routes } from '@angular/router';
-import { CalibrationComponent } from './features/calibration/calibration.component';
-import { FeasibilityWorkbenchComponent } from './features/feasibility/feasibility-workbench.component';
-import { PrivacyHelpComponent } from './features/privacy/privacy-help.component';
-import { SettingsComponent } from './features/settings/settings.component';
-import { WelcomeComponent } from './features/welcome/welcome.component';
-import { WorkspaceComponent } from './features/workspace/workspace.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'welcome', pathMatch: 'full' },
-  { path: 'welcome', component: WelcomeComponent, title: 'Welcome — Project 28 Gaze Cursor' },
+  {
+    path: 'welcome',
+    loadComponent: () =>
+      import('./features/welcome/welcome.component').then((m) => m.WelcomeComponent),
+    title: 'Welcome — Project 28 Gaze Cursor',
+  },
   {
     path: 'setup',
-    component: FeasibilityWorkbenchComponent,
+    loadComponent: () =>
+      import('./features/feasibility/feasibility-workbench.component').then(
+        (m) => m.FeasibilityWorkbenchComponent,
+      ),
     title: 'Camera Setup — Project 28 Gaze Cursor',
   },
   {
     path: 'calibration',
-    component: CalibrationComponent,
+    loadComponent: () =>
+      import('./features/calibration/calibration.component').then((m) => m.CalibrationComponent),
     title: '9-Point Calibration — Project 28 Gaze Cursor',
   },
   {
     path: 'workspace',
-    component: WorkspaceComponent,
+    loadComponent: () =>
+      import('./features/workspace/workspace.component').then((m) => m.WorkspaceComponent),
     title: 'Main Workspace — Project 28 Gaze Cursor',
   },
   {
+    path: 'browse',
+    loadComponent: () =>
+      import('./features/browse/browse-reader.component').then((m) => m.BrowseReaderComponent),
+    title: 'Web Reader & Scroll — Project 28 Gaze Cursor',
+  },
+  {
+    path: 'keyboard',
+    loadComponent: () =>
+      import('./features/keyboard/keyboard.component').then((m) => m.KeyboardComponent),
+    title: 'On-Screen Keyboard — Project 28 Gaze Cursor',
+  },
+  {
+    path: 'magnify',
+    loadComponent: () =>
+      import('./features/magnification/magnification.component').then(
+        (m) => m.MagnificationComponent,
+      ),
+    title: 'Target Magnification — Project 28 Gaze Cursor',
+  },
+  {
     path: 'settings',
-    component: SettingsComponent,
+    loadComponent: () =>
+      import('./features/settings/settings.component').then((m) => m.SettingsComponent),
     title: 'Dwell Settings — Project 28 Gaze Cursor',
   },
   {
     path: 'privacy',
-    component: PrivacyHelpComponent,
+    loadComponent: () =>
+      import('./features/privacy/privacy-help.component').then((m) => m.PrivacyHelpComponent),
     title: 'Privacy & Help — Project 28 Gaze Cursor',
   },
   { path: '**', redirectTo: 'welcome' },

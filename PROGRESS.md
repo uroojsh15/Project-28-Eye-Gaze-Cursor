@@ -39,7 +39,7 @@
 - [x] Sprint 1: Camera module + Gaze Engine interface (real tracker + disclosed simulation mode)
 - [x] Sprint 2: 9-point Calibration (regularized polynomial solver + validation report) + Coordinate Mapping + Smoothing/One-Euro Filter + Custom Cursor
 - [x] Sprint 3: Dwell Selection (configurable 400–2000ms, radial SVG progress ring, gaze-away cancellation, cooldown) + Pause/Resume + Recovery + Privacy-Safe Local Settings + 6 Routed Screens
-- [ ] Sprint 4: On-Screen Keyboard + Target Magnification + Navigation/Scroll
+- [x] Sprint 4: On-Screen Keyboard (`UC-02`) + Target Magnification (`FR-13`) + Web Reader & Gaze Scroll Zones (`UC-01`, `FR-14`) + Unit Tests
 - [ ] Sprint 5: Use-Case Modes (Web Browsing Workspace, Slide Controller, Learning Platform Mode, Simple Game Mode)
 - [ ] Sprint 6: Built-in Fitts-Style Evaluation Harness (CSV metric export) + Accessibility Polish (axe/Lighthouse/NVDA)
 

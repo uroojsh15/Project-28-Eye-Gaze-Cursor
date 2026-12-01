@@ -108,11 +108,14 @@ export class App {
 
   readonly navItems = [
     { id: 'welcome', label: 'Welcome', path: '/welcome' },
-    { id: 'setup', label: 'Camera Setup', path: '/setup' },
-    { id: 'calibration', label: 'Calibration', path: '/calibration' },
+    { id: 'setup', label: 'Setup', path: '/setup' },
+    { id: 'calibration', label: 'Calibrate', path: '/calibration' },
     { id: 'workspace', label: 'Workspace', path: '/workspace' },
-    { id: 'settings', label: 'Dwell Settings', path: '/settings' },
-    { id: 'privacy', label: 'Privacy & Help', path: '/privacy' },
+    { id: 'browse', label: 'Browse', path: '/browse' },
+    { id: 'keyboard', label: 'Keyboard', path: '/keyboard' },
+    { id: 'magnify', label: 'Magnify', path: '/magnify' },
+    { id: 'settings', label: 'Settings', path: '/settings' },
+    { id: 'privacy', label: 'Privacy', path: '/privacy' },
   ];
 
   readonly canTogglePause = computed(() => {
