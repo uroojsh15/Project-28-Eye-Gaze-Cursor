@@ -49,10 +49,12 @@
 - [ ] Analyze real metrics, log severity-ranked issues (0–4), implement fixes, and retest (`11_Iteration/`)
 
 ### Phase 7: Final Deliverables
-- [ ] User Manual (`12_User_Manual/`)
-- [ ] Final Report — all 11 sections (`13_Final_Report/`)
-- [ ] 31-Slide Presentation (`14_Presentation/`)
-- [ ] Live Demo Script & **[User Action Required]** Backup Video Recording (`15_Demo/`)
+- [x] Iteration & Severity-Ranked Issue Log Template (`11_Iteration/01_Severity_Issue_Log_Template.md`)
+- [x] Complete 16-Section User Manual (`12_User_Manual/USER_MANUAL.md`)
+- [x] Final Report Master Draft — all 11 sections (`13_Final_Report/01_Final_Report_Master_Draft.md` — populate `[INSERT REAL DATA]` after Phase 2 & Phase 6)
+- [x] 31-Slide Presentation Outline & Speaker Notes (`14_Presentation/01_31_Slide_Presentation_Plan.md`)
+- [x] 14-Step Live Demo Script & Fallback Plan (`15_Demo/01_Live_Demo_Script_and_Fallback_Plan.md`)
+- [ ] **[User Action Required]** Record Backup Demo Video (`15_Demo/backup_demo.mp4`) and finalize Figma + Jira links
 
 ---
 
