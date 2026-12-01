@@ -1,0 +1,7 @@
+# Dependencies & build artefacts
+app/node_modules/
+app/dist/
+app/.angular/
+*.log
+.DS_Store
+Thumbs.db

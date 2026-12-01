@@ -1,0 +1,39 @@
+Issue Type,Summary,Epic Name,Priority,Story Points,Sprint,Acceptance Criteria
+Epic,User Research,User Research,Highest,,Sprint 0,All ethical research artefacts and findings documented honestly
+Story,Create research plan consent form and interview protocol,User Research,Highest,3,Sprint 0,Protocol covers mobility needs tasks setup expectations and privacy with accessible consent
+Story,Conduct 8-10 user interviews or documented secondary research,User Research,Highest,5,Sprint 1,Raw anonymized notes saved without fabricated data and limitations stated
+Epic,Requirements,Requirements,Highest,,Sprint 0,Traceable FR NFR user stories and MoSCoW completed
+Story,Extract source requirements and build traceability matrix,Requirements,Highest,3,Sprint 0,All FR-01 to FR-20 NFRs and 5 mandatory use cases mapped with MoSCoW priorities
+Epic,HCI Analysis,HCI Analysis,Highest,,Sprint 1,Evidence-backed HCI artefacts completed
+Story,Build Empathy Maps Personas and Problem Statement,HCI Analysis,Highest,5,Sprint 1,2-3 evidence-backed personas and structured problem statement completed
+Story,Create As-Is Journey HTA PACT and To-Be Task Model,HCI Analysis,Highest,5,Sprint 1,Pain points traced directly to To-Be task improvements
+Epic,Interaction Design,Interaction Design,High,,Sprint 1,Flows STNs and error dialogs finalized
+Story,Design User Flows STNs and Error Recovery Dialogs,Interaction Design,High,5,Sprint 1,STN covers setup calibration tracking active dwell pause tracking-lost and cancel paths
+Epic,Prototyping,Prototyping,High,,Sprint 2,Paper low-fi Wizard of Oz and Figma prototypes reviewed
+Story,Create Paper Low-Fi and Disclosed Wizard-of-Oz Prototypes,Prototyping,High,3,Sprint 2,Early task flow tested and simulation explicitly disclosed
+Story,Build High-Fi Clickable Figma Prototype,Prototyping,High,5,Sprint 2,All 12 screens linked with realistic interaction feedback
+Epic,Visual Design,Visual Design,High,,Sprint 2,WCAG 2.2 AA design system validated
+Story,Define Design Tokens WCAG Contrast Audit and Heuristic Review,Visual Design,High,5,Sprint 2,4.5:1 text and 3:1 UI contrast verified with Stark/axe plus Nielsen 0-4 review
+Epic,Gaze Engine,Gaze Engine,Highest,,Sprint 2,Webcam gaze pipeline proven in Angular
+Story,Scaffold Angular Tailwind project and Camera Permission Module,Gaze Engine,Highest,3,Sprint 2,Handles camera grant denial preview lighting guidance and device loss
+Story,Benchmark MediaPipe Face Landmarker vs WebGazer feasibility,Gaze Engine,Highest,5,Sprint 2,Latency FPS accuracy and browser/OS constraints measured and documented
+Story,Implement GazeEngineService with MediaPipe and Disclosed Simulation Mode,Gaze Engine,Highest,5,Sprint 3,Real tracking emits normalized gaze coordinates; simulation mode shows persistent banner
+Epic,Calibration,Calibration,Highest,,Sprint 3,Repeatable calibration and recalibration working
+Story,Build 9-point Calibration Workflow Validation Score and Recalibration,Calibration,Highest,5,Sprint 3,Fits screen mapping model reports error/quality feedback and supports retry
+Epic,Cursor System,Cursor System,Highest,,Sprint 3,Smooth responsive cursor and status indicators
+Story,Implement Coordinate Mapping One-Euro Smoothing and Gaze Cursor Overlay,Cursor System,Highest,5,Sprint 3,Jitter visibly reduced configurable smoothing and clear tracking-lost state
+Epic,Dwell Interaction,Dwell Interaction,Highest,,Sprint 3,Reliable dwell selection with cancellation
+Story,Build DwellService Progress Ring Adjustable Duration and Gaze-Away Cancel,Dwell Interaction,Highest,5,Sprint 3,Dwell duration adjustable 400-2000ms clear radial progress resets cleanly on exit
+Epic,Navigation and Scroll,Navigation and Scroll,High,,Sprint 4,Hands-free browsing slide control and scroll
+Story,Implement Gaze Scroll Zones Web Reader Slide Controller Learning and Game Modes,Navigation and Scroll,High,8,Sprint 4,All 5 Course Guide use cases work hands-free with pause and recovery
+Epic,On-screen Keyboard,On-screen Keyboard,Highest,,Sprint 4,Accessible gaze typing works reliably
+Story,Build On-Screen Keyboard with Large Dwell Keys and Text Output,On-screen Keyboard,Highest,5,Sprint 4,Keys >=56px support letters space backspace clear copy and visual confirmation
+Epic,Magnification and Accessibility,Magnification and Accessibility,High,,Sprint 4,Target magnification pause recovery and WCAG 2.2 verified
+Story,Implement Target Magnification Pause/Resume Recovery and Privacy Settings,Magnification and Accessibility,High,5,Sprint 4,Local-only settings persist; pause stops clicks; axe/Lighthouse/NVDA pass
+Epic,Testing and Evaluation,Testing and Evaluation,Highest,,Sprint 5,Functional usability and Fitts-style tests complete
+Story,Build Fitts-Style Target Task Mode with Automated CSV Metrics Export,Testing and Evaluation,High,5,Sprint 5,Varies target size W and distance D logs time errors accuracy and exports CSV
+Story,Conduct Usability Evaluation with 10-15 Users SUS and Fatigue Ratings,Testing and Evaluation,Highest,8,Sprint 5,Real participant metrics SUS calculations and interview notes recorded honestly
+Epic,Iteration and Improvements,Iteration and Improvements,High,,Sprint 5,Top severity issues fixed and retested
+Story,Log Severity Issues Implement Top Fixes and Retest,Iteration and Improvements,High,5,Sprint 5,Before/after comparison documented for retested tasks
+Epic,Documentation and Demo,Documentation and Demo,Highest,,Sprint 6,All submission artefacts complete
+Story,Complete Final Report User Manual Prompt Log Slides and Backup Demo Video,Documentation and Demo,Highest,8,Sprint 6,All 15 folders populated and Course Guide Final Checklist passed
