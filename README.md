@@ -8,6 +8,8 @@
 - **GitHub Repository:** https://github.com/uroojsh15/Project-28-Eye-Gaze-Cursor
 - **Jira Board (`P28`):** https://pucit-team-ln2o7cek.atlassian.net/jira/software/projects/P28/boards/2
 - **Clickable Figma Prototype:** https://www.figma.com/proto/MVXIGN2gvRaJqIEnMsCSoe/Untitled?node-id=3-298&p=f&t=QmEAEtGzWS6X24mt-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A227
+- **User Research Survey (Form 1):** https://docs.google.com/forms/d/e/1FAIpQLSd68gbH_O_Gkj99oGc7DncprLHeYgj7pVkp_RizPplILaq4HA/viewform?usp=header
+- **Post-Evaluation SUS & Fatigue Form (Form 2):** https://docs.google.com/forms/d/e/1FAIpQLSc7VU9Ao4_6LL5mDYGYdqGGFtd2nxIWy-TJb9Eh8UsfU8QCkg/viewform?usp=header
 
 ---
 
