@@ -27,8 +27,7 @@
 ### Phase 3: Interaction Design, Prototyping & Visual Design System
 - [x] User Flows, formal STNs & Error/Dialog Handling Specs (`05_Interaction_Design/01_User_Flows_STNs_and_Error_Dialogs.md`)
 - [x] WCAG 2.2 AA Design System, verified contrast audit, component states & HCI heuristic checklist (`07_UI_Design/01_WCAG_Design_System_and_Heuristic_Review.md`)
-- [x] High-Fidelity Clickable Figma Prototype linked (`06_Prototyping/figma/FIGMA_PROTOTYPE_LINK.md`) + Paper Sketches Screens 1–2 saved (`06_Prototyping/paper/`)
-- [ ] **[User Action Required]** Add remaining Paper Sketches (Screens 3–5) into `06_Prototyping/paper/`
+- [x] Complete Low-Fi Paper Sketches (All 5 screens scanned & organized in `06_Prototyping/paper/`) + High-Fi Clickable Figma Prototype (`06_Prototyping/figma/FIGMA_PROTOTYPE_LINK.md`)
 
 ### Phase 4: Technical Feasibility Spike (Angular)
 - [x] Initialize Angular 22 + TypeScript + Tailwind CSS v4 project (`app/`) & Git repo
