@@ -9,11 +9,11 @@
 | **1** | Title & Project Overview | Project 28: Eye-Gaze Controlled Cursor for Hands-Free Computing · Team/Student Name(s) · BSSE Final-Year HCI | State the core goal in one sentence: hands-free computing via standard webcam. |
 | **2** | Problem & Motivation | Conventional mouse/keyboard assume fine hand control; dedicated IR eye trackers cost \$500–\$3,000+ | Explain why an accessible, zero-extra-hardware webcam solution matters. |
 | **3** | Target Users | People with limited hand mobility (chronic, injury, tremor, rehab) + curb-cut hands-free scenarios | Emphasize inclusive design without stereotypes or medical assumptions. |
-| **4** | Research Methods | Semi-structured interviews/surveys (`n = [X]`), accessible consent, optional task observation | Mention ethics, voluntary withdrawal, and any honest recruitment limitations. |
-| **5** | Research Findings | `[INSERT TOP 4 EVIDENCE-BACKED THEMES FROM PHASE 2]` | Highlight real quotes ("Says") and observed workarounds ("Does"). |
-| **6** | Personas | `[INSERT 2–3 EVIDENCE-BASED PERSONA CARDS FROM PHASE 2]` | Show goals, context, barriers, and assistive preferences grounded in research. |
-| **7** | As-Is Journey | `[INSERT AS-IS JOURNEY MAP DIAGRAM]` | Walk through key friction points and high-effort stages before our system. |
-| **8** | Problem Statement | `[User group] needs a way to [goal] because [evidence-backed barrier], while current methods [limitation].` | Tie directly back to Themes & As-Is Journey. |
+| **4** | Research Methods | Online consented survey (`n = 9`: 1 direct hand-mobility user, 3 caregivers/representatives, 5 curb-cut general users) | Report participant roles transparently — never mislabel general users. |
+| **5** | Research Findings | Top barriers: Small buttons (`77.8%`), Scrolling (`77.8%`), Cursor (`66.7%`); Top aid: Adjustable dwell (`88.9%`), Setup ≤2 min (`77.8%`) | Highlight usefulness scores: Gaze cursor `4.56/5`, Target magnification `4.11/5`. |
+| **6** | Personas | 3 Evidence-Based Personas: 1) Daily Limited-Mobility User (`R02`), 2) Caregiver Representative (`R01/R05/R08`), 3) Curb-Cut Explorer (`R03–R09`) | Grounded strictly in `02_User_Research/07_Personas_and_Problem_Statement.md`. |
+| **7** | As-Is Journey | 6-stage As-Is Journey (`PP-01`–`PP-06`): Touchpad strain (`R03`), small link misses (`77.8%`), scrolling fatigue (`77.8%`), accuracy worry (`33.3%`) | Walk through key friction points before our system. |
+| **8** | Problem Statement | Limited-mobility users & caregivers need fast (<2 min), reliable hands-free cursor/click/scroll/typing without Midas Touch or strain | Tie directly back to `PP-01`–`PP-06`. |
 | **9** | Requirements | FR-01..FR-20 (MoSCoW), NFRs (WCAG 2.2 AA, privacy, latency), all 5 mandatory use cases (`UC-01`–`UC-05`) | Emphasize full traceability from evidence → requirement → code → test. |
 | **10** | HTA & Pain Points | `[INSERT HTA TREE: Setup → Position → Calibrate → Move → Select → Scroll → Type → Pause/Recover]` | Show where errors (Midas Touch, tracking loss, tiny targets) concentrate. |
 | **11** | Proposed Solution | Self-contained Angular 22 browser workspace: webcam tracking + 9-pt calibration + dwell + keyboard + magnification | Clearly state local-only privacy and browser scope boundary. |
@@ -31,8 +31,8 @@
 | **23** | Keyboard & Magnification | Large ≥64px dwell QWERTY keyboard (`UC-02`, quick phrases, Read Aloud) + Magnification Drawer (`FR-13`) | Show real app screenshots of `/keyboard` and `/magnify`. |
 | **24** | Implementation & Quality | 13 lazy-loaded screens covering `UC-01`–`UC-05` + `FR-20`; **25/25 unit tests passing**; `447 kB` initial bundle | Mention Git commit history, Jira epics, and clean zero-warning production build. |
 | **25** | Testing & Fitts-Style Evaluation | 10-task protocol (`n = 10–15`), built-in `/evaluate` Fitts harness (`W ∈ {64, 96, 132}px`), CSV export, SUS & fatigue | Remind audience: gaze Fitts metrics are interpreted cautiously vs. mouse. |
-| **26** | Results | `[INSERT REAL TASK COMPLETION %, MEAN TIME, FITTS TABLE BY WIDTH, REAL SUS SCORE & FATIGUE RATINGS]` | Report empirical findings honestly without overstating. |
-| **27** | Improvements & Iteration | Severity-ranked issue log (0–4): contrast fix, lazy loading + `[INSERT TOP USER-TEST FIXES & BEFORE/AFTER RETEST]` | Show concrete measurable improvement from Iteration cycle. |
+| **26** | Results | `n = 7` (`4` webcam + `3` disclosed simulation): **Mean SUS = 76.43** (Webcam `75.63`, Sim `77.50`), Confidence `5.0/5`, Timing `57%` "Too fast" | Highlight the strong timing→comfort discovery (`1/5` when too fast vs `5/5` when right). |
+| **27** | Improvements & Iteration | Fixed `ISS-01` (WCAG contrast), `ISS-02` (lazy routes), `ISS-03` (raised default dwell `900→1200ms` + inline speed bar), `ISS-04` (Quick Guide for Q10) | Emphasize real evidence-driven code iteration! |
 | **28** | Limitations | Browser sandbox (in-app workspace), RGB webcam angular accuracy (~2–4°), lighting/glasses glare, recruitment scope | Demonstrating honest engineering judgment earns full marks. |
 | **29** | Future Work | Desktop/OS bridge (Electron/native helper), word prediction, per-user calibration profiles, multi-language (Urdu) keyboard | Tie back to Project 28 Stretch Scope. |
 | **30** | Live Demo | Live walkthrough following `15_Demo/01_Live_Demo_Script_and_Fallback_Plan.md` (with backup video ready) | Clearly disclose if Simulation Mode is used at any point. |

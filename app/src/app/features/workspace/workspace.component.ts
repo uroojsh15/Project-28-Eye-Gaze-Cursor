@@ -39,7 +39,7 @@ interface QuickTile {
             gazeTargetId="ws-tune-dwell"
             class="inline-flex min-h-[52px] items-center rounded-xl border-2 border-[#30277C] bg-white px-5 py-2 text-base font-semibold text-[#30277C] no-underline hover:bg-[#F5F4FA]"
           >
-            Adjust Dwell ({{ settingsService.settings().dwellDurationMs }}ms)
+            All Settings ({{ settingsService.settings().dwellDurationMs }}ms)
           </a>
           <a
             routerLink="/calibration"
@@ -51,6 +51,38 @@ interface QuickTile {
           </a>
         </div>
       </header>
+
+      <!-- Iteration Fix ISS-03 & ISS-04: First-Time Quick Guide + 1-Dwell Speed Presets -->
+      <div
+        class="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
+      >
+        <p class="text-sm font-medium text-[#1F2937]">
+          <strong class="text-[#30277C]">Quick Guide:</strong>
+          1. Look at a tile &rarr; 2. Wait for the green ring &rarr; 3. Look away anytime to cancel
+          (or press <strong>Space</strong> to pause).
+        </p>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold uppercase tracking-wide text-[#4B5563]">Dwell Speed:</span>
+          @for (preset of speedPresets; track preset.ms) {
+            <button
+              type="button"
+              appGazeTarget
+              [gazeTargetId]="'ws-speed-' + preset.ms"
+              (click)="setQuickSpeed(preset.ms)"
+              class="min-h-[48px] rounded-xl border-2 px-3.5 py-1.5 text-sm font-bold transition"
+              [class.border-[#30277C]]="settingsService.settings().dwellDurationMs === preset.ms"
+              [class.bg-[#30277C]]="settingsService.settings().dwellDurationMs === preset.ms"
+              [class.text-white]="settingsService.settings().dwellDurationMs === preset.ms"
+              [class.border-slate-300]="settingsService.settings().dwellDurationMs !== preset.ms"
+              [class.bg-[#F5F4FA]]="settingsService.settings().dwellDurationMs !== preset.ms"
+              [class.text-[#1F2937]]="settingsService.settings().dwellDurationMs !== preset.ms"
+            >
+              {{ preset.label }}
+            </button>
+          }
+        </div>
+      </div>
 
       <!-- Large Ergonomic Gaze Dwell Tiles -->
       <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -175,8 +207,18 @@ export class WorkspaceComponent {
     },
   ];
 
+  readonly speedPresets = [
+    { label: 'Fast (800ms)', ms: 800 },
+    { label: 'Comfortable (1200ms)', ms: 1200 },
+    { label: 'Relaxed (1600ms)', ms: 1600 },
+  ];
+
   readonly counts = signal<Record<string, number>>({});
   readonly selectionLog = signal<string[]>([]);
+
+  setQuickSpeed(ms: number): void {
+    this.settingsService.update({ dwellDurationMs: ms });
+  }
 
   selectTile(tile: QuickTile): void {
     if (tile.route) {

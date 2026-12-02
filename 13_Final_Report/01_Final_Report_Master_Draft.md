@@ -49,14 +49,16 @@ Existing browser gaze demos frequently expose raw, jittery pointers without holi
 
 ## 3. User Research and HCI Analysis
 
-> *Populate this section from `02_User_Research/` and `04_Task_Analysis/` once real interviews/surveys are completed.*
-
-- **3.1 Method & Ethics:** Semi-structured interviews/surveys using accessible informed consent (`02_User_Research/02_Consent_Form.md`, `03_Interview_and_Survey_Protocol.md`).
-- **3.2 Participants & Limitations:** `[INSERT REAL PARTICIPANT COUNT n = 8–10, DEMOGRAPHIC SUMMARY, AND ANY HONEST RECRUITMENT LIMITATIONS]`
-- **3.3 Key Findings & Themes:** `[INSERT REAL THEMES & ANONYMIZED QUOTES FROM 02_User_Research/04_Raw_Notes_Template.md]`
-- **3.4 Empathy Maps & Personas:** `[INSERT 2–3 EVIDENCE-BACKED PERSONAS; FULL ARTEFACTS IN APPENDIX B–C]`
-- **3.5 Problem Statement:** `[INSERT EVIDENCE-BACKED PROBLEM STATEMENT]`
-- **3.6 As-Is Journey & Hierarchical Task Analysis (HTA):** `[INSERT AS-IS JOURNEY, HTA TREE & OBSERVED PAIN POINTS]`
+- **3.1 Method & Ethics:** Online semi-structured survey (`02_User_Research/raw_survey/research_survey_responses.csv`) with explicit informed consent (`100%` consented, `n = 9`, anonymized `R01`–`R09`).
+- **3.2 Participants & Honest Role Disclosure:** Out of **`n = 9`** respondents, **`1` (`11.1%`, `R02`)** directly experiences difficulty using hands or arms, **`3` (`33.3%`, `R01, R05, R08`)** responded on behalf of someone with limited hand mobility, and **`5` (`55.6%`, `R03, R04, R06, R07, R09`)** are general computer users interested in hands-free technology (explicitly reported as curb-cut/secondary perspectives rather than motor-impaired users). `7/9 (77.8%)` use a computer daily and `2/9` a few times a week.
+- **3.3 Key Findings & Themes (`02_User_Research/05_Findings_Themes_and_Limitations.md`):**
+  - Top difficult/tiring tasks: **Clicking small buttons/links (`7/9 = 77.8%`)**, **Scrolling (`7/9 = 77.8%`)**, **Moving/controlling the cursor (`6/9 = 66.7%`)**, and **Typing (`4/9 = 44.4%`)**.
+  - Feature usefulness (1–5 scale): **Gaze cursor `4.56`**, **Gaze selection `4.11`**, **Target enlargement `4.11`**, **On-screen keyboard `3.78`**.
+  - Most requested selection aids: **Adjustable selection time (`8/9 = 88.9%`)**, **Visible countdown (`6/9 = 66.7%`)**, **Cancel by looking away (`6/9 = 66.7%`)**, **Pause button (`6/9 = 66.7%`)**, and **Larger buttons (`3/9 = 33.3%`)**.
+  - Setup tolerance: **`7/9 (77.8%)`** expect setup/calibration in **≤ 2 minutes** (`4/9` under 1 min). Primary concerns — **accuracy/reliability (`3/9`)** and **eye strain (`1/9`)** — were voiced specifically by mobility-impaired/caregiver respondents (`R01, R02, R05, R08`). `R03` requested *"Integrating speech based Actions."*
+- **3.4 Empathy Maps & Personas:** Two evidence-backed Empathy Maps (`02_User_Research/06_Empathy_Maps.md`) and three evidence-based Personas (`02_User_Research/07_Personas_and_Problem_Statement.md`: Daily Limited-Mobility User, Caregiver/Representative, and Curb-Cut Hands-Free Explorer).
+- **3.5 Problem Statement:** People with limited hand or arm mobility (and their caregivers) need a fast-to-set-up, reliable, webcam-based way to move a cursor, click small targets, scroll, and type hands-free, because standard mice, touchpads, and keyboards make clicking small links (`77.8%`), scrolling (`77.8%`), and cursor control (`66.7%`) tiring or inaccessible, while existing workarounds lack adjustable dwell, countdown, gaze-away cancellation, and pause controls.
+- **3.6 As-Is Journey, HTA & Pain Points:** Six traceable pain points (`PP-01`–`PP-06`) documented in `04_Task_Analysis/04_As_Is_Journey_and_Pain_Points.md`, decomposed in `04_Task_Analysis/02_Hierarchical_Task_Analysis_HTA.md`, and mapped to our To-Be model (`04_Task_Analysis/03_To_Be_Journey_and_Task_Model.md`).
 
 ---
 
@@ -97,22 +99,26 @@ All 12 suggested screens plus all 5 mandatory use cases (`/welcome`, `/setup`, `
 
 ## 7. Testing and Evaluation
 
-> *Populate empirical tables below from `10_Testing/` and exported `/evaluate` CSV logs after running real participant sessions (`n = 10–15`).*
-
-- **7.1 Functional & Accessibility Testing:** 25/25 unit tests passing; manual STN error-path cases (`FT-01`–`FT-09`) and WCAG 2.2 audit results (`[INSERT LIGHTHOUSE / AXE / NVDA SCORES]`).
-- **7.2 Usability Evaluation Protocol:** 10 standardized tasks covering `UC-01`–`UC-05`, magnification, pause, and recovery (`10_Testing/01_Usability_and_Fitts_Evaluation_Protocol.md`).
-- **7.3 Quantitative Results:** `[INSERT REAL TASK COMPLETION %, MEAN TIMES, UNINTENDED CLICK RATES, CALIBRATION & RECOVERY TIMES]`
-- **7.4 Fitts-Style Evaluation Analysis:** `[INSERT REAL SUMMARY TABLE BY TARGET WIDTH 64px / 96px / 132px FROM EXPORTED CSVs]` — *interpreted cautiously because eye saccades are ballistic and fixed dwell duration dominates total selection time.*
-- **7.5 System Usability Scale (SUS) & Fatigue:** `[INSERT REAL PARTICIPANT SUS TABLE, MEAN SUS SCORE, FATIGUE RATINGS (1–5), AND THINK-ALOUD / INTERVIEW THEMES FROM 10_Testing/02_SUS_Questionnaire_and_Scoring_Sheet.md]`
+- **7.1 Functional & Accessibility Verification:** **25/25 automated Vitest unit tests** passing across 10 suites (`SessionState`, `Calibration`, `CoordinateMapper`, `Smoothing`, `Dwell`, `Settings`, `TextBuffer`, `Magnification`, `EvaluationLogger`, `App`), zero build warnings (`447 kB` initial / 13 lazy chunks), and WCAG 2.2 AA contrast verification (`10_Testing/03_Functional_and_Accessibility_Test_Cases.md`). *(Attach Chrome Lighthouse screenshot in Appendix F.)*
+- **7.2 Empirical Evaluation Setup (`n = 7`):** Seven real participants (`P01`–`P07`) evaluated the system (`10_Testing/raw_evaluation/usability_evaluation_responses.csv`): **`4` under live webcam gaze tracking** (`P01, P02, P03, P07`) and **`3` under explicitly disclosed prototype simulation** (`P04, P05, P06`).
+- **7.3 Verified SUS Scores & Comfort Results (`10_Testing/02_SUS_Questionnaire_and_Scoring_Sheet.md`):**
+  - **Overall Mean SUS (`n = 7`):** **`76.43 / 100`** (`SD = 7.48`, range `65.0–85.0` — **Good / Grade B**, above the 68.0 benchmark).
+  - **Real Webcam Gaze Tracking SUS (`n = 4`):** **`75.63`** (`P01=67.5`, `P02=80.0`, `P03=77.5`, `P07=77.5`).
+  - **Disclosed Prototype Simulation SUS (`n = 3`):** **`77.50`** (`P04=82.5`, `P05=85.0`, `P06=65.0`).
+  - **Highest-Scoring Dimensions:** User confidence (`Q9 = 5.00/5`), quick learnability (`Q7 = 4.86/5`), willingness to use frequently (`Q1 = 4.57/5`), and low complexity (`Q2 = 1.57/5`).
+  - **Key Diagnostic Findings:** **`4/7 (57.1%)`** felt the initial `900 ms` dwell timing was **"Too fast"** (`P01, P02, P04, P06`), and `3` of those `4` rated Comfort **`1/5`**, whereas all `3` participants who felt timing was **"About right"** (`P03, P05, P07`) rated Comfort **`5/5`** (overall Comfort mean `3.14/5`). `2/4` webcam users (`P03, P07`) reported a single accidental click (`"Yes, once"`), and `Q10` (*"needed to learn a lot before getting going"*) averaged `3.71/5`.
+- **7.4 Fitts-Style Evaluation Harness & Limitation Note:** Built-in `/evaluate` Fitts harness (`W ∈ {64, 96, 132}px`, Shannon $ID = \log_2(D / W + 1)$, CSV export) is verified and ready (`[INSERT EXPORTED FITTS CSV SUMMARY TABLE IF ADDITIONAL SESSIONS ARE RECORDED]`). Current evaluation sample (`n = 7`) is transparently reported as slightly below the 10–15 target and is positioned for follow-up retesting of Iteration Fixes `ISS-03` & `ISS-04`.
 
 ---
 
 ## 8. Iterative Improvements
 
-- **Completed Pre-Evaluation Iterations:**
-  1. `ISS-01 (Severity 3)`: Upgraded palette contrast tokens (`#D94848` → `#B91C1C`, `#16865C` → `#116B49`) and enforced shape/text + colour redundancy across all cursor and status badges.
-  2. `ISS-02 (Severity 2)`: Converted all 13 feature screens to lazy-loaded Angular routes, reducing initial bundle size from `508.47 kB` to `447.75 kB` (`0` warnings).
-- **Post-Usability Evaluation Fixes & Retest:** `[INSERT TOP SEVERITY 3–4 ISSUES FROM 11_Iteration/01_Severity_Issue_Log_Template.md WITH BEFORE/AFTER RETEST EVIDENCE]`
+Every major finding was logged with Nielsen severity (`0–4`) in `11_Iteration/01_Severity_Issue_Log_Template.md` and fixed directly in code:
+1. **`ISS-01` (Severity 3 — WCAG Contrast):** Darkened `#D94848` → `#B91C1C` (6.5:1) and `#16865C` → `#116B49` (5.9–6.4:1) and paired all cursor/status indicators with shape and text labels.
+2. **`ISS-02` (Severity 2 — Startup Performance):** Converted all 13 screens to lazy-loaded Angular routes, dropping initial bundle size from `508.47 kB` to `447.75 kB` (`0` warnings).
+3. **`ISS-03` (Severity 3 — Dwell Timing "Too Fast" for 57% of Evaluators):** Raised default `dwellDurationMs` in `SettingsService` from `900 ms` → **`1200 ms`** and `dwellCooldownMs` from `650 ms` → **`800 ms`**, and added a 1-dwell **Dwell Speed Selector (`Fast 800ms` / `Comfortable 1200ms` / `Relaxed 1600ms`)** directly on `/workspace`.
+4. **`ISS-04` (Severity 3 — Onboarding Learning Curve on SUS `Q10 = 3.71/5`):** Added a concise inline 3-step **"Quick Guide"** banner directly above `/workspace` tiles (*Look → Hold green ring → Look away to cancel / Space to pause*).
+5. **`ISS-05` (Severity 2 — Single Accidental Webcam Clicks for `P03, P07`):** Mitigated by `ISS-03` (`1200 ms` default dwell + `800 ms` cooldown). *(Add before/after retest table here after retesting with 3–5 users.)*
 
 ---
 

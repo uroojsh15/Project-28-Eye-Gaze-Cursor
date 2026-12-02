@@ -13,8 +13,9 @@ export interface UserSettings {
 }
 
 export const DEFAULT_SETTINGS: UserSettings = {
-  dwellDurationMs: 900,
-  dwellCooldownMs: 650,
+  // Updated from 900ms/650ms after n=7 usability evaluation (ISS-03: 57% reported 900ms felt "Too fast")
+  dwellDurationMs: 1200,
+  dwellCooldownMs: 800,
   smoothingMode: 'one-euro',
   oneEuroMinCutoff: 1.0,
   oneEuroBeta: 0.015,

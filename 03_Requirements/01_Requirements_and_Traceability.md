@@ -61,17 +61,17 @@
 
 ---
 
-## 4. Traceability Matrix (Skeleton — To Be Populated Across Phases)
+## 4. End-to-End Traceability Matrix (Evidence → Pain Point → Requirement → Design → Code → Evaluation)
 
-| Req ID | Research Evidence / Pain Point *(Phase 2)* | User Story | STN State / Design Artefact *(Phase 3)* | Angular Module *(Phase 5)* | Test Case / Evaluation Task *(Phase 6)* |
+| Req ID | Research Evidence & Pain Point (`n = 9`) | User Story | STN State / Design Artefact | Angular Module | Evaluation / Test Coverage |
 |---|---|---|---|---|---|
-| FR-01, FR-02 | *Pending Phase 2* | US-01 | S1 Setup, S2 Preview, E1 CameraDenied | `CameraService`, `SetupComponent` | Task 1: Start & position camera; FT-01 |
-| FR-03..FR-05 | *Pending Phase 2* | US-02 | S3 Calibrating, S4 CalResult | `GazeEngineService`, `CalibrationService`, `CoordinateMapperService` | Task 2: Complete calibration; FT-02 |
-| FR-06, FR-07 | *Pending Phase 2* | US-03 | S5 ActiveTracking | `SmoothingService`, `CursorOverlayComponent` | Task 3: Move cursor to target; FT-03 |
-| FR-08..FR-11 | *Pending Phase 2* | US-03 | S6 Dwelling, S7 Selected | `DwellService`, `DwellDirective` | Task 4: Dwell select & cancel; FT-04 |
-| FR-14 | *Pending Phase 2* | US-04 (UC-01) | S5 ActiveTracking (Browse) | `NavigationScrollService`, `BrowseWorkspaceComponent` | Task 5 & 6: Navigate & scroll; FT-05 |
-| FR-12 | *Pending Phase 2* | US-05 (UC-02) | S8 KeyboardMode | `KeyboardComponent`, `TextBufferService` | Task 7: Type short phrase; FT-06 |
-| FR-13 | *Pending Phase 2* | US-09 | S9 Magnified | `MagnificationService`, `MagnifierOverlayComponent` | Task 8: Magnify target; FT-07 |
-| FR-15..FR-18 | *Pending Phase 2* | US-10 | S10 Paused, E2 TrackingLost | `SessionStateService`, `SettingsService` | Task 9 & 10: Pause/resume & recover; FT-08 |
-| FR-19 | *Pending Phase 2* | US-06..08 (UC-03..05) | S5 Sub-modes (Slides/Learn/Game) | `SlidesModeComponent`, `LearningModeComponent`, `GazeGameComponent` | Use-case tasks UC-03, UC-04, UC-05 |
-| FR-20 | *Pending Phase 2* | Evaluation | S11 EvaluationHarness | `FittsTestComponent`, `EvaluationLoggerService` | Fitts-style evaluation protocol |
+| FR-01, FR-02 | `PP-05`: 77.8% want ≤2 min setup; 33.3% accuracy concern (`R01, R02, R05`) | US-01 | S1 Setup, S2 Preview, E1 CameraDenied | `CameraService`, `FeasibilityWorkbenchComponent` | Task 1; FT-01; SUS `n = 7` |
+| FR-03..FR-05 | `PP-03`, `PP-05`: 66.7% cursor difficulty; 4.56/5 gaze usefulness | US-02 | S3 Calibrating, S4 CalResult | `GazeEngineService`, `CalibrationService`, `CoordinateMapperService` | Task 2; FT-02..FT-04; 6 unit tests |
+| FR-06, FR-07 | `PP-03`: 66.7% cursor difficulty; `R03` touchpad friction | US-03 | S5 ActiveTracking | `SmoothingService`, `CursorOverlayComponent` | Task 3; 3 One-Euro unit tests |
+| FR-08..FR-11 | `PP-04`: 88.9% adjustable dwell; 66.7% countdown & gaze-away cancel | US-03 | S6 Dwelling, S7 Selected | `DwellService`, `GazeTargetDirective` | Task 4; FT-05; 4 unit tests; **ISS-03 fixed (`1200ms` default)** |
+| FR-14 | `PP-02`: 77.8% scrolling difficulty | US-04 (UC-01) | S5 ActiveTracking (Browse) | `BrowseReaderComponent` | Task 4 (`UC-01`); FT-08 |
+| FR-12 | `PP-06`: 44.4% typing difficulty; 3.78/5 keyboard rating | US-05 (UC-02) | S8 KeyboardMode | `KeyboardComponent`, `TextBufferService` | Task 5 (`UC-02`); 3 unit tests |
+| FR-13 | `PP-01`: 77.8% small button difficulty; 4.11/5 enlargement rating | US-09 | S9 Magnified | `MagnificationService`, `MagnificationComponent` | Task 8; 1 unit test |
+| FR-15..FR-18 | `PP-04`, `PP-05`: 66.7% want Pause; `R08` eye comfort concern | US-10 | S10 Paused, E2 TrackingLost | `SessionStateService`, `SettingsService` | Task 10; FT-02, FT-06; 5 unit tests |
+| FR-19 | Course Guide Mandatory Use Cases (`UC-03`, `UC-04`, `UC-05`) | US-06..08 | S5 Sub-modes (Slides/Learn/Game) | `SlidesControllerComponent`, `LearningPlatformComponent`, `GazeGameComponent` | Tasks 6, 7, 9; FT-08 |
+| FR-20 | Course Guide & Project 28 Fitts-Style Evaluation | Evaluation | S11 EvaluationHarness | `FittsEvaluationComponent`, `EvaluationLoggerService` | `/evaluate` CSV export; 2 unit tests |

@@ -20,9 +20,9 @@
 
 ### Phase 2: User Research & HCI Analysis
 - [x] Research plan, ethics & consent form, interview/survey protocol, raw notes template, 1-click Google Forms script (`02_User_Research/`)
-- [x] Benyon PACT Analysis, Baseline HTA & To-Be Journey/Task Model (`04_Task_Analysis/`)
-- [ ] **[User Action Required]** Conduct 8–10 real user interviews/surveys (or documented secondary/expert research) via Form 1
-- [ ] Themes, Empathy Maps, 2–3 Evidence-Based Personas, Problem Statement & As-Is Journey (`02_User_Research/`, `04_Task_Analysis/`)
+- [x] Real User Research Survey collected (`n = 9`, `02_User_Research/raw_survey/research_survey_responses.csv`)
+- [x] Findings, Themes, Limitations, Empathy Maps, 3 Evidence-Based Personas & Problem Statement (`02_User_Research/05–07`)
+- [x] Benyon PACT Analysis, Baseline HTA, As-Is Journey (`PP-01`–`PP-06`) & Traceable To-Be Journey/Task Model (`04_Task_Analysis/`)
 
 ### Phase 3: Interaction Design, Prototyping & Visual Design System
 - [x] User Flows, formal STNs & Error/Dialog Handling Specs (`05_Interaction_Design/01_User_Flows_STNs_and_Error_Dialogs.md`)
@@ -45,8 +45,9 @@
 
 ### Phase 6: Evaluation & Iteration
 - [x] Functional test plan, SUS sheet, Fitts protocol & 25 automated unit tests (`10_Testing/`)
-- [ ] **[User Action Required]** Run axe/Lighthouse/NVDA audit + usability & Fitts-style tests with 10–15 representative users + SUS + fatigue + open-ended interview
-- [ ] Analyze real metrics, log severity-ranked issues (0–4), implement fixes, and retest (`11_Iteration/`)
+- [x] Real Usability & SUS Evaluation analyzed (`n = 7`: 4 webcam + 3 simulation, **Mean SUS = 76.43**, `10_Testing/02_SUS_Questionnaire_and_Scoring_Sheet.md`)
+- [x] Evidence-backed Iteration Fixes implemented in Angular (`ISS-03`: default dwell `900→1200ms` + inline speed presets; `ISS-04`: inline Quick Guide; `11_Iteration/`)
+- [ ] **[Recommended]** Run 3–5 more participants on updated `1200ms` build (plus `/evaluate` Fitts CSVs & Chrome Lighthouse screenshot) to complete Before/After Retest & reach `n = 10+`
 
 ### Phase 7: Final Deliverables
 - [x] Iteration & Severity-Ranked Issue Log Template (`11_Iteration/01_Severity_Issue_Log_Template.md`)
