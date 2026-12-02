@@ -42,11 +42,19 @@ import { CursorOverlayComponent } from './shared/components/cursor-overlay/curso
           @for (item of navItems; track item.path) {
             <a
               [routerLink]="item.path"
-              routerLinkActive="bg-[#30277C] text-white border-[#30277C]"
+              routerLinkActive
+              #rla="routerLinkActive"
               [routerLinkActiveOptions]="{ exact: true }"
+              [attr.aria-current]="rla.isActive ? 'page' : null"
               appGazeTarget
               [gazeTargetId]="'nav-' + item.id"
-              class="inline-flex min-h-[48px] items-center rounded-xl border-2 border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-[#1F2937] no-underline transition hover:border-[#30277C]"
+              class="inline-flex min-h-[48px] items-center rounded-xl border-2 px-4 py-2 text-sm font-semibold no-underline transition hover:border-[#30277C]"
+              [class.bg-[#30277C]]="rla.isActive"
+              [class.text-white]="rla.isActive"
+              [class.border-[#30277C]]="rla.isActive"
+              [class.bg-white]="!rla.isActive"
+              [class.text-[#1F2937]]="!rla.isActive"
+              [class.border-slate-300]="!rla.isActive"
             >
               {{ item.label }}
             </a>
