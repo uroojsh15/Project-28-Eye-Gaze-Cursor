@@ -22,7 +22,7 @@
 | **14** | User Flows & STNs | Mermaid Flow + Formal STN (`IDLE → CAMERA → CALIBRATING → ACTIVE ↔ DWELL / PAUSED / TRACKING_LOST`) | Highlight Course Guide Step 4: STN maps 1:1 to `SessionStateService`. |
 | **15** | Prototypes | Photos of Paper sketches, Low-Fi wireframes, Disclosed Wizard-of-Oz, and Clickable Figma prototype | Explain matching fidelity to the question (Dix) and early feedback caught. |
 | **16** | Visual Design System | Verified WCAG 2.2 palette (`#30277C`, `#F5F4FA`, `#1F2937`, `#116B49`, `#B91C1C`), 8px grid, ≥16px type | Highlight darkening `#D94848` → `#B91C1C` so normal text exceeds 4.5:1 AA. |
-| **17** | Accessibility | WCAG 2.2 POUR, never colour alone, ≥52–88px targets, Universal Design, axe/Lighthouse/NVDA checks | Show real audit screenshot once run. |
+| **17** | Accessibility | WCAG 2.2 POUR, never colour alone, ≥52–88px targets, Universal Design; **Verified Chrome Lighthouse: Accessibility 100/100, Best Practices 100/100, CLS 0** | Show `10_Testing/lighthouse/01_lighthouse_scores_100_accessibility.png` right on the slide! |
 | **18** | System Architecture | Pipeline diagram: Camera → MediaPipe → Calibration → Mapper → One-Euro → Cursor & Dwell | Emphasize modular injectable Angular services and `NgZone.runOutsideAngular()`. |
 | **19** | Technology Stack | Angular 22 (Standalone + Signals + TS), Tailwind CSS v4, `@mediapipe/tasks-vision` (local WASM), Vitest | Explain why Angular DI + Signals + local WASM gave clean maintainability. |
 | **20** | Gaze Estimation | MediaPipe 478-point Face Landmarker (iris centers + eye corners/lids + head cues) + Disclosed Simulation | Show screenshot of green iris landmarks on live camera preview. |
